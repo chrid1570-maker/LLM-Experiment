@@ -1,0 +1,27 @@
+# Experiment 7 (RQ1): typed units vs untyped sub-questions. Coarse/fine unit sets need a decomposer trained on that unit set.
+# Run:    python -m upd.eval.run --config configs/experiments/exp7_unit_ablation.yaml
+# Report: python -m upd.eval.report --results results/exp7_unit_ablation --reference upd_d3 --plots
+models: configs/models.yaml
+seeds:
+- 0
+- 1
+- 2
+workers: 8
+output_dir: results/exp7_unit_ablation
+datasets:
+- name: hotpot_long
+  loader: examples
+  path: data/synth/hotpot_eval.jsonl
+- name: musique_long
+  loader: examples
+  path: data/synth/musique_eval.jsonl
+- name: longbench_v2
+  loader: longbench_v2
+methods:
+- name: upd_d3
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo
+- name: freeform_decomposition
+  type: freeform
+  decomposer_model: decomposer_sft

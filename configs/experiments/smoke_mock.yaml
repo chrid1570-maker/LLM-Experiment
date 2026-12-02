@@ -1,0 +1,15 @@
+# End-to-end smoke test with the mock LLM on a tiny synthetic set.
+# Build the data first:  python scripts/make_toy_data.py
+models: configs/models_mock.yaml
+output_dir: results/smoke
+seeds: [0]
+workers: 4
+datasets:
+  - {name: toy, loader: examples, path: data/toy/toy.jsonl}
+methods:
+  - {name: upd_d1, type: upd, decomposer: few_shot, summary: extractive, L: 512}
+  - {name: upd_d0, type: upd, decomposer: map_reduce, summary: extractive, L: 512}
+  - {name: cot, type: full_context, window: 131072}
+  - {name: rag, type: rag, L: 512}
+  - {name: chain_of_agents, type: chain_of_agents, L: 512}
+  - {name: freeform, type: freeform, L: 512}

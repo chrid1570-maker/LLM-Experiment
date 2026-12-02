@@ -1,0 +1,27 @@
+# Experiment 3 (H2): gain vs evidence dispersion/scope/depth on length-scaled synthetic sets.
+# Run:    python -m upd.eval.run --config configs/experiments/exp3_difficulty.yaml
+# Report: python -m upd.eval.report --results results/exp3_difficulty --reference upd_d3 --plots
+models: configs/models.yaml
+seeds:
+- 0
+- 1
+- 2
+workers: 8
+output_dir: results/exp3_difficulty
+datasets:
+- name: hotpot_long
+  loader: examples
+  path: data/synth/hotpot_eval.jsonl
+- name: musique_long
+  loader: examples
+  path: data/synth/musique_eval.jsonl
+methods:
+- name: upd_d3
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo
+- name: cot
+  type: full_context
+  cot: true
+- name: chain_of_agents
+  type: chain_of_agents

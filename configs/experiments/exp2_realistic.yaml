@@ -1,0 +1,52 @@
+# Experiment 2 (RQ3): realistic long-context benchmarks.
+# Run:    python -m upd.eval.run --config configs/experiments/exp2_realistic.yaml
+# Report: python -m upd.eval.report --results results/exp2_realistic --reference upd_d3 --plots
+models: configs/models.yaml
+seeds:
+- 0
+- 1
+- 2
+workers: 8
+output_dir: results/exp2_realistic
+datasets:
+- name: longbench_v2
+  loader: longbench_v2
+- name: longbench_pro
+  loader: jsonl
+  path: data/longbench_pro/test.jsonl
+  dataset: longbench_pro
+  metric: f1
+- name: loong
+  loader: jsonl
+  path: data/loong/loong.jsonl
+  dataset: loong
+  metric: judge
+- name: loogle_v2
+  loader: jsonl
+  path: data/loogle_v2/test.jsonl
+  dataset: loogle_v2
+  metric: em
+methods:
+- name: upd_d3
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo
+- name: upd_d0
+  type: upd
+  decomposer: map_reduce
+- name: direct
+  type: full_context
+  cot: false
+- name: cot
+  type: full_context
+  cot: true
+- name: rag_k5
+  type: rag
+  k: 5
+- name: chain_of_agents
+  type: chain_of_agents
+- name: least_to_most
+  type: least_to_most
+- name: freeform_decomposition
+  type: freeform
+  decomposer_model: decomposer_sft

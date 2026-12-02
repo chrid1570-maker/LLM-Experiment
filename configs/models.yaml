@@ -1,0 +1,38 @@
+# Model endpoints. Every model is reached through an OpenAI-compatible
+# /chat/completions API, e.g. a local vLLM server:
+#   vllm serve <model> --port 8001 --max-model-len 131072
+# Replace the REPLACE_* placeholders before running. API keys are read from the
+# environment variable named in api_key_env (never put keys in this file).
+models:
+  reasoner:            # same model for every method (design §4.2); needs a >=128k window
+    type: openai
+    model: REPLACE_WITH_REASONER_MODEL
+    base_url: http://localhost:8001/v1
+    api_key_env: OPENAI_API_KEY
+    cache: cache/reasoner.jsonl
+  decomposer:          # D1: few-shot prompted decomposer (same base as the trained one)
+    type: openai
+    model: REPLACE_WITH_DECOMPOSER_BASE_MODEL
+    base_url: http://localhost:8002/v1
+  decomposer_sft:      # D2: served from checkpoints/decomposer-sft
+    type: openai
+    model: checkpoints/decomposer-sft
+    base_url: http://localhost:8003/v1
+  decomposer_grpo:     # D3: served from the final GRPO stage
+    type: openai
+    model: checkpoints/decomposer-grpo/final
+    base_url: http://localhost:8004/v1
+  teacher:             # strong model that writes candidate plans (design §3.4)
+    type: openai
+    model: REPLACE_WITH_TEACHER_MODEL
+    base_url: REPLACE_WITH_TEACHER_URL
+    api_key_env: TEACHER_API_KEY
+  judge:               # fixed judge for Loong-style open answers
+    type: openai
+    model: REPLACE_WITH_JUDGE_MODEL
+    base_url: REPLACE_WITH_JUDGE_URL
+    api_key_env: JUDGE_API_KEY
+  decomposer_grpo_32k: # experiment 8: GRPO decomposer trained only on contexts <= 32k tokens
+    type: openai
+    model: checkpoints/decomposer-grpo-32k/final
+    base_url: http://localhost:8005/v1

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+.env
+
+# Large or generated artifacts
+data/*
+!data/README.md
+results/*
+!results/README.md
+cache/
+checkpoints/
+wandb/

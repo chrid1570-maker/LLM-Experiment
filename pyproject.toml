@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "upd"
+version = "0.1.0"
+description = "Unit-Prompt Decomposition (UPD) for long-context reasoning: experiment code"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pyyaml"]
+
+[project.optional-dependencies]
+hf = ["datasets>=2.19"]
+train = ["torch", "transformers>=4.46", "trl>=0.17", "peft", "accelerate", "datasets>=2.19"]
+plots = ["matplotlib"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["upd*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

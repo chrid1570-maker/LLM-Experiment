@@ -1,0 +1,63 @@
+# Experiment 5 (H3): D0-D3 decomposers; repeat with 1B/3B/8B decomposers by editing models.yaml.
+# Run:    python -m upd.eval.run --config configs/experiments/exp5_division_ablation.yaml
+# Report: python -m upd.eval.report --results results/exp5_division_ablation --reference upd_d3 --plots
+models: configs/models.yaml
+seeds:
+- 0
+- 1
+- 2
+workers: 8
+output_dir: results/exp5_division_ablation
+datasets:
+- name: babilong_16k
+  loader: babilong
+  length: 16k
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: babilong_64k
+  loader: babilong
+  length: 64k
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: babilong_128k
+  loader: babilong
+  length: 128k
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: hotpot_long
+  loader: examples
+  path: data/synth/hotpot_eval.jsonl
+- name: musique_long
+  loader: examples
+  path: data/synth/musique_eval.jsonl
+methods:
+- name: upd_d0
+  type: upd
+  decomposer: map_reduce
+- name: upd_d1
+  type: upd
+  decomposer: few_shot
+  decomposer_model: decomposer
+- name: upd_d2
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_sft
+- name: upd_d3
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo

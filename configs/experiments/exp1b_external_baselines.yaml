@@ -1,0 +1,141 @@
+# Experiments 1-2 for baselines that have their own official code (ReadAgent, GraphReader,
+# Recursive Language Models). Write each adapter from external/adapter_template.py first.
+# Results go next to experiment 1's, so one report covers both; copy the exp2 datasets'
+# folders into results/exp2_realistic if you want them in that report.
+models: configs/models.yaml
+seeds:
+- 0
+- 1
+- 2
+workers: 4
+output_dir: results/exp1_length_scaling
+datasets:
+- name: babilong_1k
+  loader: babilong
+  length: 1k
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: babilong_4k
+  loader: babilong
+  length: 4k
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: babilong_16k
+  loader: babilong
+  length: 16k
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: babilong_64k
+  loader: babilong
+  length: 64k
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: babilong_128k
+  loader: babilong
+  length: 128k
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: babilong_1M
+  loader: babilong
+  length: 1M
+  tasks:
+  - qa1
+  - qa2
+  - qa3
+  - qa4
+  - qa5
+  limit: 200
+- name: ruler_4k
+  loader: jsonl
+  path: data/ruler/ruler_4k.jsonl
+  dataset: ruler_4k
+  metric: contains
+  fields:
+    id: index
+    context: input
+    answers: outputs
+- name: ruler_16k
+  loader: jsonl
+  path: data/ruler/ruler_16k.jsonl
+  dataset: ruler_16k
+  metric: contains
+  fields:
+    id: index
+    context: input
+    answers: outputs
+- name: ruler_64k
+  loader: jsonl
+  path: data/ruler/ruler_64k.jsonl
+  dataset: ruler_64k
+  metric: contains
+  fields:
+    id: index
+    context: input
+    answers: outputs
+- name: ruler_128k
+  loader: jsonl
+  path: data/ruler/ruler_128k.jsonl
+  dataset: ruler_128k
+  metric: contains
+  fields:
+    id: index
+    context: input
+    answers: outputs
+- name: longbench_v2
+  loader: longbench_v2
+- name: longbench_pro
+  loader: jsonl
+  path: data/longbench_pro/test.jsonl
+  dataset: longbench_pro
+  metric: f1
+- name: loong
+  loader: jsonl
+  path: data/loong/loong.jsonl
+  dataset: loong
+  metric: judge
+- name: loogle_v2
+  loader: jsonl
+  path: data/loogle_v2/test.jsonl
+  dataset: loogle_v2
+  metric: em
+methods:
+- name: readagent
+  type: external
+  command:
+  - python
+  - external/readagent_adapter.py
+- name: graphreader
+  type: external
+  command:
+  - python
+  - external/graphreader_adapter.py
+- name: rlm
+  type: external
+  command:
+  - python
+  - external/rlm_adapter.py

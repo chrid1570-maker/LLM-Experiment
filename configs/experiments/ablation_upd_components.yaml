@@ -1,0 +1,38 @@
+# Ablations of UPD components: no verify/re-plan, no recursion, BM25-only LOCATE.
+# Run:    python -m upd.eval.run --config configs/experiments/ablation_upd_components.yaml
+# Report: python -m upd.eval.report --results results/ablation_upd_components --reference upd_d3 --plots
+models: configs/models.yaml
+seeds:
+- 0
+- 1
+- 2
+workers: 8
+output_dir: results/ablation_upd_components
+datasets:
+- name: hotpot_long
+  loader: examples
+  path: data/synth/hotpot_eval.jsonl
+- name: musique_long
+  loader: examples
+  path: data/synth/musique_eval.jsonl
+methods:
+- name: upd_d3
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo
+- name: upd_no_replan
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo
+  max_replans: 0
+  verify_replan: false
+- name: upd_no_recursion
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo
+  max_recursion: 0
+- name: upd_locate_bm25
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo
+  locate_mode: bm25

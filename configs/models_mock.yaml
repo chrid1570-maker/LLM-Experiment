@@ -1,0 +1,7 @@
+# Offline mock models for smoke tests (no GPU, no network).
+models:
+  reasoner: {type: mock}
+  decomposer: {type: mock}
+  decomposer_sft: {type: mock}
+  decomposer_grpo: {type: mock}
+  teacher: {type: mock}

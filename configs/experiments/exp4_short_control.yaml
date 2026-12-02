@@ -1,0 +1,34 @@
+# Experiment 4 (H4): non-inferiority on short prompts. Report with --short-control gsm8k hotpotqa_short strategyqa --margin 0.01
+# Run:    python -m upd.eval.run --config configs/experiments/exp4_short_control.yaml
+# Report: python -m upd.eval.report --results results/exp4_short_control --reference upd_d3 --plots
+models: configs/models.yaml
+seeds:
+- 0
+- 1
+- 2
+workers: 8
+output_dir: results/exp4_short_control
+datasets:
+- name: gsm8k
+  loader: gsm8k
+  limit: 500
+- name: hotpotqa_short
+  loader: hotpotqa
+  split: validation
+  limit: 500
+- name: strategyqa
+  loader: jsonl
+  path: data/strategyqa/dev.jsonl
+  dataset: strategyqa
+  metric: em
+methods:
+- name: upd_d3
+  type: upd
+  decomposer: trained
+  decomposer_model: decomposer_grpo
+- name: direct
+  type: full_context
+  cot: false
+- name: cot
+  type: full_context
+  cot: true
